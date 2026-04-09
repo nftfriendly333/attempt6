@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -244,7 +243,6 @@ const WORKER_URL = 'https://pve-api.YOUR-WORKER-SUBDOMAIN.workers.dev';
 #site-nav .sn-links a.sn-reap.sn-active{color:#c8a96e;border-color:rgba(200,169,110,0.3);background:rgba(200,169,110,0.07);}
 #site-nav .sn-links a.sn-trade.sn-active{color:#7faaff;border-color:rgba(127,170,255,0.3);background:rgba(127,170,255,0.07);}
 #site-nav .sn-links a.sn-dashboard.sn-active{color:#5cb85c;border-color:rgba(92,184,92,0.3);background:rgba(92,184,92,0.07);}
-#site-nav .sn-links a.sn-tourney.sn-active{color:#d4a8ff;border-color:rgba(212,168,255,0.3);background:rgba(212,168,255,0.07);}
 </style>
 <nav id="site-nav">
   <a class="sn-logo" href="index.html">PvE <span>Hub</span></a>
@@ -254,7 +252,6 @@ const WORKER_URL = 'https://pve-api.YOUR-WORKER-SUBDOMAIN.workers.dev';
     <a href="reap-what-you-sow.html" class="sn-reap sn-active">🌾 Reap What You Sow</a>
     <a href="trade-together.html" class="sn-trade">📊 Trade Together</a>
     <a href="dashboard.html" class="sn-dashboard">◈ Dashboard</a>
-    <a href="2nd_Tournament.html" class="sn-tourney">🏆 2nd Tournament</a>
   </div>
 </nav>
 
@@ -1301,6 +1298,7 @@ window.PveStorage = PveStorage;
 
 
 (async () => {
+  try {
   await PveAuth.init('reap');
   const profile = await PveAuth.requireLogin();
   const address = profile.address;
